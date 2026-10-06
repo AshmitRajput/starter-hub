@@ -15,3 +15,4 @@
 - Keep pure practice trading rules separate from views and cover monetary invariants with unit tests; presentation must not bypass balance and ownership validation.
 - Define Groww visual roles in the global CSS tokens; use the shared Button and Dialog controls for consistent interactions.
 - Keep the Starter journey in the shared practice provider and mount its full-screen overlay once in the existing phone shell, not in a leaf page, and share the practice portfolio between journey and Holdings so every route shares one ephemeral demo session.
+- Keep one seeded market-price clock in the practice provider and derive all displayed prices and portfolio valuations from it, so navigation cannot create divergent sample markets.

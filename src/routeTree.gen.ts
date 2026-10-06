@@ -10,8 +10,11 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FAndORouteImport } from './routes/f-and-o'
 import { Route as HoldingsRouteImport } from './routes/holdings'
 import { Route as IpoRouteImport } from './routes/ipo'
+import { Route as LoansRouteImport } from './routes/loans'
+import { Route as MutualFundsRouteImport } from './routes/mutual-funds'
 import { Route as OrdersRouteImport } from './routes/orders'
 import { Route as PositionsRouteImport } from './routes/positions'
 import { Route as ProfileRouteImport } from './routes/profile'
@@ -23,6 +26,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FAndORoute = FAndORouteImport.update({
+  id: '/f-and-o',
+  path: '/f-and-o',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HoldingsRoute = HoldingsRouteImport.update({
   id: '/holdings',
   path: '/holdings',
@@ -31,6 +39,16 @@ const HoldingsRoute = HoldingsRouteImport.update({
 const IpoRoute = IpoRouteImport.update({
   id: '/ipo',
   path: '/ipo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoansRoute = LoansRouteImport.update({
+  id: '/loans',
+  path: '/loans',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MutualFundsRoute = MutualFundsRouteImport.update({
+  id: '/mutual-funds',
+  path: '/mutual-funds',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OrdersRoute = OrdersRouteImport.update({
@@ -61,8 +79,11 @@ const StockSymbolRoute = StockSymbolRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/f-and-o': typeof FAndORoute
   '/holdings': typeof HoldingsRoute
   '/ipo': typeof IpoRoute
+  '/loans': typeof LoansRoute
+  '/mutual-funds': typeof MutualFundsRoute
   '/orders': typeof OrdersRoute
   '/positions': typeof PositionsRoute
   '/profile': typeof ProfileRoute
@@ -71,8 +92,11 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/f-and-o': typeof FAndORoute
   '/holdings': typeof HoldingsRoute
   '/ipo': typeof IpoRoute
+  '/loans': typeof LoansRoute
+  '/mutual-funds': typeof MutualFundsRoute
   '/orders': typeof OrdersRoute
   '/positions': typeof PositionsRoute
   '/profile': typeof ProfileRoute
@@ -82,8 +106,11 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/f-and-o': typeof FAndORoute
   '/holdings': typeof HoldingsRoute
   '/ipo': typeof IpoRoute
+  '/loans': typeof LoansRoute
+  '/mutual-funds': typeof MutualFundsRoute
   '/orders': typeof OrdersRoute
   '/positions': typeof PositionsRoute
   '/profile': typeof ProfileRoute
@@ -94,8 +121,11 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/f-and-o'
     | '/holdings'
     | '/ipo'
+    | '/loans'
+    | '/mutual-funds'
     | '/orders'
     | '/positions'
     | '/profile'
@@ -104,8 +134,11 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/f-and-o'
     | '/holdings'
     | '/ipo'
+    | '/loans'
+    | '/mutual-funds'
     | '/orders'
     | '/positions'
     | '/profile'
@@ -114,8 +147,11 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/f-and-o'
     | '/holdings'
     | '/ipo'
+    | '/loans'
+    | '/mutual-funds'
     | '/orders'
     | '/positions'
     | '/profile'
@@ -125,8 +161,11 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FAndORoute: typeof FAndORoute
   HoldingsRoute: typeof HoldingsRoute
   IpoRoute: typeof IpoRoute
+  LoansRoute: typeof LoansRoute
+  MutualFundsRoute: typeof MutualFundsRoute
   OrdersRoute: typeof OrdersRoute
   PositionsRoute: typeof PositionsRoute
   ProfileRoute: typeof ProfileRoute
@@ -143,6 +182,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/f-and-o': {
+      id: '/f-and-o'
+      path: '/f-and-o'
+      fullPath: '/f-and-o'
+      preLoaderRoute: typeof FAndORouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/holdings': {
       id: '/holdings'
       path: '/holdings'
@@ -155,6 +201,20 @@ declare module '@tanstack/react-router' {
       path: '/ipo'
       fullPath: '/ipo'
       preLoaderRoute: typeof IpoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/loans': {
+      id: '/loans'
+      path: '/loans'
+      fullPath: '/loans'
+      preLoaderRoute: typeof LoansRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mutual-funds': {
+      id: '/mutual-funds'
+      path: '/mutual-funds'
+      fullPath: '/mutual-funds'
+      preLoaderRoute: typeof MutualFundsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/orders': {
@@ -197,8 +257,11 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FAndORoute: FAndORoute,
   HoldingsRoute: HoldingsRoute,
   IpoRoute: IpoRoute,
+  LoansRoute: LoansRoute,
+  MutualFundsRoute: MutualFundsRoute,
   OrdersRoute: OrdersRoute,
   PositionsRoute: PositionsRoute,
   ProfileRoute: ProfileRoute,

@@ -1,0 +1,14 @@
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { money } from '@/lib/practice';
+import { usePractice } from './context';
+
+export function ProductPage({product}:{product:'funds'|'contracts'|'loans'}){
+ const {practiceInstruments}=usePractice();const [sheet,setSheet]=useState(''),[submitted,setSubmitted]=useState(false),[amount,setAmount]=useState('500');
+ const title=product==='funds'?'Mutual Funds':product==='contracts'?'F&O':'Loans';
+ const funds=practiceInstruments.filter(i=>['mid-index','global-index','gold-fund','liquid'].includes(i.id));
+ const loans=[{name:'Loan against securities',limit:50000},{name:'Personal loan',limit:100000},{name:'Education loan',limit:200000}];
+ const open=(name:string)=>{setSheet(name);setSubmitted(false);};
+ return <><h1 className="page-title">{title}</h1><p className="text-xs text-muted-foreground mb-5">Sample data · Demo only</p>{product==='funds'&&funds.map((f,i)=><div className="product-card" key={f.id}><h2>{f.name}</h2><div className="sector-row"><span>Sample NAV</span><span>{money(f.price)}</span></div><div className="sector-row"><span>Sample 1Y return</span><span>{[4.2,-1.8,3.1,2.4][i]}%</span></div><Button className="mt-4 min-h-11" onClick={()=>open(f.name)}>Start SIP</Button></div>)}{product==='contracts'&&practiceInstruments.filter(i=>['motors','technology','energy'].includes(i.id)).map((f,i)=><div className="stock-row" key={f.id}><span className="row-name">{f.name} · Sample {i===1?'Put':'Call'}<small>Fictional monthly contract</small></span><span>{money(f.price/10)}</span><Button variant="outline" className="min-h-11" onClick={()=>open(`${f.name} contract`)}>Trade</Button></div>)}{product==='loans'&&loans.map(l=><div className="product-card" key={l.name}><h2>{l.name}</h2><div className="sector-row"><span>Sample limit</span><span>{money(l.limit)}</span></div><Button className="mt-4 min-h-11" onClick={()=>open(l.name)}>Apply</Button></div>)}<Dialog open={Boolean(sheet)} onOpenChange={v=>{if(!v)setSheet('');}}><DialogContent className="modal-body"><DialogTitle>{sheet}</DialogTitle><DialogDescription>Demo only, no real {product==='loans'?'application':'payment or trade'}.</DialogDescription>{submitted?<p role="status">Demo {product==='loans'?'application':'instruction'} received. Nothing has been submitted for real.</p>:<>{product==='funds'&&<><label htmlFor="fund-amount">Monthly amount</label><input id="fund-amount" className="quantity-input" type="number" min="100" value={amount} onChange={e=>setAmount(e.target.value)}/></>}<Button className="min-h-11" onClick={()=>setSubmitted(true)}>Submit demo {product==='loans'?'application':'instruction'}</Button></>}<Button variant="outline" className="min-h-11" onClick={()=>setSheet('')}>Close</Button></DialogContent></Dialog></>;
+}
