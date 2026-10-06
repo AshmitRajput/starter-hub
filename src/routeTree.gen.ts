@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as HoldingsRouteImport } from './routes/holdings'
+import { Route as IpoRouteImport } from './routes/ipo'
+import { Route as OrdersRouteImport } from './routes/orders'
+import { Route as PositionsRouteImport } from './routes/positions'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as WatchlistRouteImport } from './routes/watchlist'
+import { Route as StockSymbolRouteImport } from './routes/stock.$symbol'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HoldingsRoute = HoldingsRouteImport.update({
+  id: '/holdings',
+  path: '/holdings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IpoRoute = IpoRouteImport.update({
+  id: '/ipo',
+  path: '/ipo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrdersRoute = OrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PositionsRoute = PositionsRouteImport.update({
+  id: '/positions',
+  path: '/positions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WatchlistRoute = WatchlistRouteImport.update({
+  id: '/watchlist',
+  path: '/watchlist',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StockSymbolRoute = StockSymbolRouteImport.update({
+  id: '/stock/$symbol',
+  path: '/stock/$symbol',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/holdings': typeof HoldingsRoute
+  '/ipo': typeof IpoRoute
+  '/orders': typeof OrdersRoute
+  '/positions': typeof PositionsRoute
+  '/profile': typeof ProfileRoute
+  '/watchlist': typeof WatchlistRoute
+  '/stock/$symbol': typeof StockSymbolRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/holdings': typeof HoldingsRoute
+  '/ipo': typeof IpoRoute
+  '/orders': typeof OrdersRoute
+  '/positions': typeof PositionsRoute
+  '/profile': typeof ProfileRoute
+  '/watchlist': typeof WatchlistRoute
+  '/stock/$symbol': typeof StockSymbolRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/holdings': typeof HoldingsRoute
+  '/ipo': typeof IpoRoute
+  '/orders': typeof OrdersRoute
+  '/positions': typeof PositionsRoute
+  '/profile': typeof ProfileRoute
+  '/watchlist': typeof WatchlistRoute
+  '/stock/$symbol': typeof StockSymbolRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/holdings'
+    | '/ipo'
+    | '/orders'
+    | '/positions'
+    | '/profile'
+    | '/watchlist'
+    | '/stock/$symbol'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/holdings'
+    | '/ipo'
+    | '/orders'
+    | '/positions'
+    | '/profile'
+    | '/watchlist'
+    | '/stock/$symbol'
+  id:
+    | '__root__'
+    | '/'
+    | '/holdings'
+    | '/ipo'
+    | '/orders'
+    | '/positions'
+    | '/profile'
+    | '/watchlist'
+    | '/stock/$symbol'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  HoldingsRoute: typeof HoldingsRoute
+  IpoRoute: typeof IpoRoute
+  OrdersRoute: typeof OrdersRoute
+  PositionsRoute: typeof PositionsRoute
+  ProfileRoute: typeof ProfileRoute
+  WatchlistRoute: typeof WatchlistRoute
+  StockSymbolRoute: typeof StockSymbolRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/holdings': {
+      id: '/holdings'
+      path: '/holdings'
+      fullPath: '/holdings'
+      preLoaderRoute: typeof HoldingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ipo': {
+      id: '/ipo'
+      path: '/ipo'
+      fullPath: '/ipo'
+      preLoaderRoute: typeof IpoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/orders': {
+      id: '/orders'
+      path: '/orders'
+      fullPath: '/orders'
+      preLoaderRoute: typeof OrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/positions': {
+      id: '/positions'
+      path: '/positions'
+      fullPath: '/positions'
+      preLoaderRoute: typeof PositionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/watchlist': {
+      id: '/watchlist'
+      path: '/watchlist'
+      fullPath: '/watchlist'
+      preLoaderRoute: typeof WatchlistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stock/$symbol': {
+      id: '/stock/$symbol'
+      path: '/stock/$symbol'
+      fullPath: '/stock/$symbol'
+      preLoaderRoute: typeof StockSymbolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  HoldingsRoute: HoldingsRoute,
+  IpoRoute: IpoRoute,
+  OrdersRoute: OrdersRoute,
+  PositionsRoute: PositionsRoute,
+  ProfileRoute: ProfileRoute,
+  WatchlistRoute: WatchlistRoute,
+  StockSymbolRoute: StockSymbolRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
