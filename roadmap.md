@@ -7,3 +7,5 @@
 - [x] Add Groww Money practice instruments, buy flow, portfolio and week simulation.
 - [x] Add Holdings Real/Practice switch, Profile reset, and supplied Groww logo.
 - [x] Verify journey calculations, reset behavior and responsive interaction.
+- [x] Audit the guided journey against the full request and correct missing behavior.
+- [x] Verify the complete journey, cross-page practice actions, reset and calculations.

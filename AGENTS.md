@@ -14,4 +14,4 @@
 - Use TanStack leaf routes inside the shared mobile shell, with PIN gating at the shell; navigation must retain the practice session.
 - Keep pure practice trading rules separate from views and cover monetary invariants with unit tests; presentation must not bypass balance and ownership validation.
 - Define Groww visual roles in the global CSS tokens; use the shared Button and Dialog controls for consistent interactions.
-- Keep the Starter journey in the shared practice provider and render its full-screen steps inside the existing phone shell so every route shares one ephemeral demo session.
+- Keep the Starter journey in the shared practice provider and mount its full-screen overlay once in the existing phone shell, not in a leaf page, and share the practice portfolio between journey and Holdings so every route shares one ephemeral demo session.
