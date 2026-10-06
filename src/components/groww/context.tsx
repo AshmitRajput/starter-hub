@@ -4,7 +4,7 @@ export type RealDraft={id:string;name:string;logo:string;price:number;amount:num
 
 export type Goal = 'Emergency cushion'|'New phone or gadget'|'A trip'|'Just getting started'|'Long-term wealth';
 export type Horizon = 'within 1 year'|'1-3 years'|'3-5 years'|'5+ years';
-export type JourneyScreen = 'hub'|'goal'|'income'|'practice-intro'|'practice-home'|'buy'|'status'|'portfolio'|'coming-next'|'real-order'|'real-pay'|'real-success';
+export type JourneyScreen = 'hub'|'goal'|'income'|'practice-intro'|'practice-home'|'buy'|'status'|'portfolio'|'real-order'|'real-pay'|'real-success';
 type State = {
  unlocked:boolean; unlock:()=>void; lock:()=>void;
  balance:number; holdings:Holding[]; watchlist:string[]; toggleWatch:(symbol:string)=>void; trade:(stock:Stock,quantity:number,side:'buy'|'sell')=>void; orders:string[];

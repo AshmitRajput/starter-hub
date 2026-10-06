@@ -17,14 +17,14 @@ export function HowItWorks() {
   if (!practiceHoldings.length) return null;
   if (!explainerOpen) return <Button variant="link" className="how-link" onClick={() => setExplainerOpen(true)}><Info />How this works</Button>;
   const invested = practiceHoldings.reduce((s, h) => s + h.invested, 0);
-  const target = practiceHoldings.length > 1 ? 'your practice investments' : practiceHoldings[0]!.name;
+  const target = practiceHoldings.length > 1 ? 'your practice investments' : practiceHoldings[0]?.name ?? 'your practice investments';
   return <div className="how-card"><div className="how-card-head"><strong>How this works</strong><Button variant="ghost" size="icon" aria-label="Dismiss how this works" onClick={() => setExplainerOpen(false)}><X /></Button></div>
     <p>You put {money(invested)} of practice money (not real) into {target} at its sample price. From here, you can watch how your investment moves up or down over time. Prices here are sample prices that move like a real market, so you can learn what investing feels like before using real money.</p></div>;
 }
 
 export function RealOrder() {
   const state = usePractice();
-  const source = state.realSource ?? state.practiceHoldings[0];
+  const fallback=state.practiceInstruments[0];const source = state.realSource ?? state.practiceHoldings[0] ?? (fallback?{...fallback,currentPrice:fallback.price}:undefined);
   const [amount, setAmount] = useState(String(clampRealAmount(state.realDraft?.amount ?? state.investAmount)));
   const [frequency, setFrequency] = useState(state.realDraft?.frequency ?? 'monthly');
   const [day, setDay] = useState(state.realDraft?.day ?? 5);
@@ -37,7 +37,7 @@ export function RealOrder() {
     state.setJourneyScreen('real-pay');
   };
   return <>
-    <div className="real-header">Real money</div>
+    <div className="real-header">Real money</div><p className="market-disclaimer">Demo only, no real payment · Sample prices</p>
     <h1>Invest in {source.name}</h1>
     <div className="order-preview"><span>Instrument</span><strong>{source.name}</strong><span>Price</span><strong>at {money(price)} now</strong></div>
     <label className="field-label" htmlFor="real-amount">Amount</label>
