@@ -23,6 +23,16 @@ export const practiceInstruments:PracticeInstrument[] = [
  {id:'technology',name:'Sample Technology Ltd',kind:'Large company',price:327.5,description:'A fictional business technology company.',logo:'ST'},
  {id:'liquid',name:'Sample Liquid Fund',kind:'Liquid fund',price:105.35,description:'A sample fund holding short-term instruments.',logo:'LF'},
  {id:'gold',name:'Sample Gold ETF',kind:'Gold ETF',price:72.8,description:'Tracks a fictional sample gold price.',logo:'GE'},
+  {id:'mid-index',name:'Sample Midcap Index Fund',kind:'Index fund',price:164.25,description:'A sample basket of medium-sized companies.',logo:'MI'},
+  {id:'global-index',name:'Sample Global Index Fund',kind:'Index fund',price:218.6,description:'A fictional basket of overseas companies.',logo:'GI'},
+  {id:'gold-fund',name:'Sample Gold Fund',kind:'Gold fund',price:93.4,description:'Follows a sample gold market.',logo:'GF'},
+  {id:'health',name:'Sample Health Ltd',kind:'Large company',price:263.2,description:'A fictional healthcare company.',logo:'SH'},
+  {id:'energy',name:'Sample Energy Ltd',kind:'Large company',price:194.5,description:'A fictional energy supplier.',logo:'SE'},
+  {id:'retail',name:'Sample Retail Ltd',kind:'Large company',price:142.8,description:'A fictional chain of shops.',logo:'SR'},
+  {id:'telecom',name:'Sample Telecom Ltd',kind:'Large company',price:308.7,description:'A fictional communications company.',logo:'STC'},
+  {id:'industry',name:'Sample Industry Ltd',kind:'Large company',price:376.15,description:'A fictional industrial equipment maker.',logo:'SI'},
+  {id:'foods',name:'Sample Foods Ltd',kind:'Large company',price:128.6,description:'A fictional food producer.',logo:'SF'},
+  {id:'finance',name:'Sample Finance Ltd',kind:'Large company',price:235.4,description:'A fictional financial services company.',logo:'SFL'},
 ];
 export function practiceOrder(balance:number,holdings:PracticeHolding[],instrument:PracticeInstrument,amount:number){
  if(!Number.isFinite(amount)||amount<100||amount>5000)throw new Error('Enter an amount from ₹100 to ₹5,000');
@@ -32,8 +42,12 @@ export function practiceOrder(balance:number,holdings:PracticeHolding[],instrume
  next.push({id:instrument.id,name:instrument.name,kind:instrument.kind,units:totalUnits,invested,averagePrice:invested/totalUnits,currentPrice:existing?.currentPrice??instrument.price,previousPrice:existing?.previousPrice??instrument.price,logo:instrument.logo});
  return {balance:Math.round((balance-amount)*100)/100,holdings:next};
 }
-function seededMove(seed:number){const value=Math.sin(seed*12.9898+78.233)*43758.5453;return (value-Math.floor(value)-.5)*.024;}
-export function skipPracticeWeek(holdings:PracticeHolding[],week:number){return holdings.map(holding=>{let price=holding.currentPrice,previousPrice=price;const index=Math.max(0,practiceInstruments.findIndex(item=>item.id===holding.id));for(let day=1;day<=5;day++){previousPrice=price;price=Math.round(price*(1+seededMove((week+1)*101+(index+1)*17+day))*100)/100;}return {...holding,previousPrice,currentPrice:price};});}
+export const PRICE_TICK_MS=3000;
+export type SamplePrice={price:number;previousPrice:number;base:number};
+export type SampleMarket=Record<string,SamplePrice>;
+export function initialMarket():SampleMarket{return Object.fromEntries([...stocks.map(s=>[s.symbol,{price:s.price,previousPrice:s.price/(1+s.change/100),base:s.price}] as const),...practiceInstruments.map(s=>[s.id,{price:s.price,previousPrice:s.price,base:s.price}] as const)]);}
+export function tickMarket(market:SampleMarket,tick:number):SampleMarket{return Object.fromEntries(Object.entries(market).map(([id,value],index)=>{const seed=Math.sin((tick+1)*101+(index+1)*17)*43758.5453;const random=seed-Math.floor(seed);let direction=(index+tick)%2===0?1:-1;if(value.price>value.base*1.03)direction=-1;if(value.price<value.base*.97)direction=1;return [id,{...value,price:value.price*(1+direction*(.0005+random*.0025))}];}));}
+export function starterProgress(hasGoal:boolean,holdings:PracticeHolding[],portfolioViewed:boolean,realHoldings:RealHolding[]){return [hasGoal,holdings.length>0,holdings.length>0&&portfolioViewed,realHoldings.length>0];}
 export type BudgetSplit={needs:number;wants:number;invest:number};
 export function rebalanceSplit(split:BudgetSplit,key:keyof BudgetSplit,value:number):BudgetSplit {
  const target=Math.max(0,Math.min(100,Math.round(value))),remaining=100-target;
