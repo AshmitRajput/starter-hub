@@ -13,7 +13,7 @@ type State = {
  completed:boolean[]; holdingsMode:'real'|'practice'; setHoldingsMode:(mode:'real'|'practice')=>void; resetDemo:()=>void;
 };
 // Keep one context identity across hot reloads so the provider and consumers never get out of sync.
-const g=globalThis as unknown as {__practiceContext?:React.Context<State|null>};
+const g=globalThis as unknown as {__practiceContext?:Context<State|null>};
 const PracticeContext=g.__practiceContext??(g.__practiceContext=createContext<State|null>(null));
 
 export function PracticeProvider({children}:{children:ReactNode}) {
