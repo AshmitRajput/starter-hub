@@ -8,4 +8,10 @@
 - [x] Add Holdings Real/Practice switch, Profile reset, and supplied Groww logo.
 - [x] Verify journey calculations, reset behavior and responsive interaction.
 - [x] Audit the guided journey against the full request and correct missing behavior.
-- [x] Verify the complete journey, cross-page practice actions, reset and calculations.- [x] Add portfolio explainer, Invest for real demo flow, and Month 1 milestones.
+- [x] Verify the complete journey, cross-page practice actions, reset and calculations.
+- [x] Add portfolio explainer, Invest for real demo flow, and Month 1 milestones.
+- [ ] Add usable F&O, Mutual Funds and Loans pages with dismissible mock sheets.
+- [ ] Fix opaque Starter layers and remove weekly skipping; keep Starter optional.
+- [ ] Share gentle three-second sample prices across all lists and portfolios.
+- [ ] Add searchable 15-instrument portfolio, view-based milestones and complete reset.
+- [ ] Verify the requested flows, monetary rules and phone-frame rendering.
