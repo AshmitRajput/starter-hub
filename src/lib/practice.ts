@@ -58,3 +58,15 @@ export function executeTrade(balance:number, holdings:Holding[], stock:Stock, qu
 }
 export const money=(value:number)=>'₹'+value.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
 export const pageHead=(title:string,description:string)=>({meta:[{title:`${title} · Groww Starter`},{name:'description',content:description},{property:'og:title',content:`${title} · Groww Starter`},{property:'og:description',content:description},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]});
+export type RealFrequency='once'|'monthly';
+export type RealHolding={id:string;name:string;logo:string;price:number;units:number;invested:number;frequency:RealFrequency;day:number;monthlyAmount:number};
+export function clampRealAmount(amount:number){return Math.min(5000,Math.max(100,Math.round(Number.isFinite(amount)?amount:100)));}
+export function realOrder(holdings:RealHolding[],instrument:{id:string;name:string;logo:string;price:number},amount:number,frequency:RealFrequency,day:number):RealHolding[]{
+ if(!Number.isFinite(amount)||amount<100||amount>5000)throw new Error('Enter an amount from ₹100 to ₹5,000');
+ if(frequency==='monthly'&&(!Number.isInteger(day)||day<1||day>28))throw new Error('Choose a day from 1 to 28');
+ const existing=holdings.find(h=>h.id===instrument.id),units=amount/instrument.price;
+ const next:RealHolding={id:instrument.id,name:instrument.name,logo:instrument.logo,price:instrument.price,units:(existing?.units??0)+units,invested:(existing?.invested??0)+amount,frequency:frequency==='monthly'?'monthly':existing?.frequency??'once',day:frequency==='monthly'?day:existing?.day??day,monthlyAmount:frequency==='monthly'?amount:existing?.monthlyAmount??0};
+ return [...holdings.filter(h=>h.id!==instrument.id),next];
+}
+export function nextMonthlyDate(day:number,today:Date){const thisMonth=new Date(today.getFullYear(),today.getMonth(),day);return today.getDate()<day?thisMonth:new Date(today.getFullYear(),today.getMonth()+1,day);}
+export function ordinal(n:number){const s=n%100>=11&&n%100<=13?'th':({1:'st',2:'nd',3:'rd'} as Record<number,string>)[n%10]??'th';return `${n}${s}`;}
