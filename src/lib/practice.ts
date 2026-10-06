@@ -2,6 +2,7 @@ export const DEFAULT_PIN = '1234';
 export const INITIAL_BALANCE = 1420;
 export const STARTER_DAYS_LEFT = 18;
 export const SIP_AMOUNT = 100;
+export const GROWW_MONEY_BALANCE = 10000;
 export type Stock = { symbol: string; name: string; price: number; change: number; logo: string };
 export const stocks: Stock[] = [
  {symbol:'NIFTYBEES',name:'Nippon India Nifty 50 ETF',price:271.42,change:0.84,logo:'N'},
@@ -13,6 +14,27 @@ export const stocks: Stock[] = [
  {symbol:'ITC',name:'ITC',price:432.60,change:1.62,logo:'ITC'},
 ];
 export type Holding = {symbol:string;quantity:number; invested:number};
+export type PracticeInstrument = { id:string; name:string; kind:string; price:number; description:string; logo:string };
+export type PracticeHolding = { id:string; name:string; kind:string; units:number; invested:number; averagePrice:number; currentPrice:number; previousPrice:number; logo:string };
+export const practiceInstruments:PracticeInstrument[] = [
+ {id:'market-basket',name:'Sample Market Basket ETF',kind:'Index ETF',price:248.4,description:'Tracks a broad sample of large companies.',logo:'MB'},
+ {id:'motors',name:'Sample Motors Ltd',kind:'Large company',price:412.75,description:'A fictional vehicle manufacturer.',logo:'SM'},
+ {id:'consumer',name:'Sample Consumer Ltd',kind:'Large company',price:186.2,description:'A fictional everyday-products company.',logo:'SC'},
+ {id:'technology',name:'Sample Technology Ltd',kind:'Large company',price:327.5,description:'A fictional business technology company.',logo:'ST'},
+ {id:'liquid',name:'Sample Liquid Fund',kind:'Liquid fund',price:105.35,description:'A sample fund holding short-term instruments.',logo:'LF'},
+ {id:'gold',name:'Sample Gold ETF',kind:'Gold ETF',price:72.8,description:'Tracks a fictional sample gold price.',logo:'GE'},
+];
+export function practiceOrder(balance:number,holdings:PracticeHolding[],instrument:PracticeInstrument,amount:number){
+ if(!Number.isFinite(amount)||amount<100||amount>5000)throw new Error('Enter an amount from ₹100 to ₹5,000');
+ if(amount>balance)throw new Error('Not enough Groww Money');
+ const units=amount/instrument.price,existing=holdings.find(h=>h.id===instrument.id),next=holdings.filter(h=>h.id!==instrument.id);
+ const invested=(existing?.invested??0)+amount,totalUnits=(existing?.units??0)+units;
+ next.push({id:instrument.id,name:instrument.name,kind:instrument.kind,units:totalUnits,invested,averagePrice:invested/totalUnits,currentPrice:existing?.currentPrice??instrument.price,previousPrice:existing?.previousPrice??instrument.price,logo:instrument.logo});
+ return {balance:Math.round((balance-amount)*100)/100,holdings:next};
+}
+function seededMove(seed:number){const value=Math.sin(seed*12.9898+78.233)*43758.5453;return (value-Math.floor(value)-.5)*.024;}
+export function skipPracticeWeek(holdings:PracticeHolding[],week:number){return holdings.map((holding,index)=>{let price=holding.currentPrice;for(let day=1;day<=5;day++)price*=1+seededMove((week+1)*101+(index+1)*17+day);return {...holding,previousPrice:holding.currentPrice,currentPrice:Math.round(price*100)/100};});}
+export function practiceValue(holding:PracticeHolding){return holding.units*holding.currentPrice;}
 export function executeTrade(balance:number, holdings:Holding[], stock:Stock, quantity:number, side:'buy'|'sell') {
  if (!Number.isInteger(quantity) || quantity < 1) throw new Error('Enter a whole number of shares');
  const existing = holdings.find(h=>h.symbol===stock.symbol);
