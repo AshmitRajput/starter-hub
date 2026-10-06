@@ -121,7 +121,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <PracticeProvider><AppShell><Outlet /></AppShell></PracticeProvider>
-      <Toaster />
+      <Toaster theme="dark" position="bottom-center" offset={90} />
     </QueryClientProvider>
   );
 }

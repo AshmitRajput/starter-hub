@@ -19,3 +19,4 @@
 @media(min-width:600px){.device{margin:24px auto;min-height:calc(100dvh - 48px);border-radius:28px;overflow:hidden}.pin-page{min-height:max(810px,calc(100dvh - 48px))}.bottom-nav{border-radius:0 0 24px 24px;bottom:24px}.statusbar{padding-top:17px}.pin-main{padding-top:82px}}
 @media(max-height:750px){.pin-main{padding-top:40px}.pin-fingerprint{margin-bottom:22px}.keypad .key{height:53px}.pin-bottom{padding-top:15px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.starter-banner {position:sticky;top:12px;z-index:15;}
