@@ -8,3 +8,9 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Prototype architecture
+- Keep simulated wallet, holdings, orders and watchlist in a shared React provider; all screens must share one in-memory practice session without real money or authentication.
+- Use TanStack leaf routes inside the shared mobile shell, with PIN gating at the shell; navigation must retain the practice session.
+- Keep pure practice trading rules separate from views and cover monetary invariants with unit tests; presentation must not bypass balance and ownership validation.
+- Define Groww visual roles in the global CSS tokens; use the shared Button and Dialog controls for consistent interactions.
