@@ -87,7 +87,7 @@ export function MonthOneCard() {
     <Button variant="ghost" className="starter-banner month-card h-auto" onClick={() => state.openJourney()}>
       <span className="flex-1 text-left"><span className="month-counter block">Month 1</span>
         <span className="milestones">{items.map(([label, done]) => <span key={label} className={done ? 'done' : ''}>{done ? <Check size={14} /> : <span className="dot" />}{label}</span>)}</span>
-        <span className="starter-money block">Groww Money {money(state.practiceBalance)} · practice</span></span>
+        </span>
       <ChevronRight className="text-primary" />
     </Button>
     {state.completed[3] && state.raiseAnswer === 'none' && <div className="raise-card"><span>Want to raise your monthly amount by ₹50?</span><div><Button variant="outline" onClick={() => state.answerRaise(true)}>Yes</Button><Button variant="ghost" onClick={() => state.answerRaise(false)}>No</Button></div></div>}

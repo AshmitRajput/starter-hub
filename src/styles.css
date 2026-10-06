@@ -56,3 +56,4 @@
 .milestones .dot{width:12px;height:12px;border:1px solid var(--muted-foreground);border-radius:50%;display:inline-block}
 .raise-card{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin:-6px 0 18px;font-size:12px}
 .raise-card button{min-height:44px}
+.raise-card>div{display:flex;gap:6px;flex-shrink:0}
