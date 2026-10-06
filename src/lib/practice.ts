@@ -33,7 +33,16 @@ export function practiceOrder(balance:number,holdings:PracticeHolding[],instrume
  return {balance:Math.round((balance-amount)*100)/100,holdings:next};
 }
 function seededMove(seed:number){const value=Math.sin(seed*12.9898+78.233)*43758.5453;return (value-Math.floor(value)-.5)*.024;}
-export function skipPracticeWeek(holdings:PracticeHolding[],week:number){return holdings.map((holding,index)=>{let price=holding.currentPrice;for(let day=1;day<=5;day++)price*=1+seededMove((week+1)*101+(index+1)*17+day);return {...holding,previousPrice:holding.currentPrice,currentPrice:Math.round(price*100)/100};});}
+export function skipPracticeWeek(holdings:PracticeHolding[],week:number){return holdings.map(holding=>{let price=holding.currentPrice,previousPrice=price;const index=Math.max(0,practiceInstruments.findIndex(item=>item.id===holding.id));for(let day=1;day<=5;day++){previousPrice=price;price=Math.round(price*(1+seededMove((week+1)*101+(index+1)*17+day))*100)/100;}return {...holding,previousPrice,currentPrice:price};});}
+export type BudgetSplit={needs:number;wants:number;invest:number};
+export function rebalanceSplit(split:BudgetSplit,key:keyof BudgetSplit,value:number):BudgetSplit {
+ const target=Math.max(0,Math.min(100,Math.round(value))),remaining=100-target;
+ const others=(['needs','wants','invest'] as const).filter(item=>item!==key);
+ const first=others[0],second=others[1];if(!first||!second)return split;
+ const total=split[first]+split[second],firstValue=total?Math.round(remaining*split[first]/total):Math.round(remaining/2);
+ return {...split,[key]:target,[first]:firstValue,[second]:remaining-firstValue};
+}
+export function monthlyInvestAmount(income:number,percent:number){return Math.max(100,Math.round((Number.isFinite(income)?income:0)*percent/100));}
 export function practiceValue(holding:PracticeHolding){return holding.units*holding.currentPrice;}
 export function executeTrade(balance:number, holdings:Holding[], stock:Stock, quantity:number, side:'buy'|'sell') {
  if (!Number.isInteger(quantity) || quantity < 1) throw new Error('Enter a whole number of shares');
