@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import { createContext, useContext, useState, type ReactNode, type Context } from 'react';
 import { GROWW_MONEY_BALANCE, INITIAL_BALANCE, practiceOrder, skipPracticeWeek, type Holding, type PracticeHolding, type PracticeInstrument, type Stock, executeTrade } from '@/lib/practice';
 
 export type Goal = 'Emergency cushion'|'New phone or gadget'|'A trip'|'Just getting started'|'Long-term wealth';
@@ -12,7 +12,9 @@ type State = {
  practiceBalance:number; practiceHoldings:PracticeHolding[]; selectedInstrument:PracticeInstrument|undefined; selectInstrument:(instrument:PracticeInstrument)=>void; placePracticeOrder:(amount:number)=>void; week:number; skipWeek:()=>void;
  completed:boolean[]; holdingsMode:'real'|'practice'; setHoldingsMode:(mode:'real'|'practice')=>void; resetDemo:()=>void;
 };
-const PracticeContext=createContext<State|null>(null);
+// Keep one context identity across hot reloads so the provider and consumers never get out of sync.
+const g=globalThis as unknown as {__practiceContext?:Context<State|null>};
+const PracticeContext=g.__practiceContext??(g.__practiceContext=createContext<State|null>(null));
 
 export function PracticeProvider({children}:{children:ReactNode}) {
  const [unlocked,setUnlocked]=useState(false),[balance,setBalance]=useState(INITIAL_BALANCE),[holdings,setHoldings]=useState<Holding[]>([]),[watchlist,setWatchlist]=useState(['TATASTEEL','RELIANCE','HDFCBANK','INFY','ITC']),[orders,setOrders]=useState<string[]>([]);
