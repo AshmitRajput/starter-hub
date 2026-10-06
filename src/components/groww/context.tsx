@@ -8,8 +8,8 @@ type State = {
  unlocked:boolean; unlock:()=>void; lock:()=>void;
  balance:number; holdings:Holding[]; watchlist:string[]; toggleWatch:(symbol:string)=>void; trade:(stock:Stock,quantity:number,side:'buy'|'sell')=>void; orders:string[];
  journeyOpen:boolean; journeyScreen:JourneyScreen; openJourney:(screen?:JourneyScreen)=>void; closeJourney:()=>void; setJourneyScreen:(screen:JourneyScreen)=>void;
- goal?:Goal; horizon?:Horizon; income:number; incomeType:'fixed'|'varies'; investAmount:number; saveGoal:(data:{goal:Goal;horizon:Horizon;income:number;incomeType:'fixed'|'varies';investAmount:number})=>void;
- practiceBalance:number; practiceHoldings:PracticeHolding[]; selectedInstrument?:PracticeInstrument; selectInstrument:(instrument:PracticeInstrument)=>void; placePracticeOrder:(amount:number)=>void; week:number; skipWeek:()=>void;
+ goal:Goal|undefined; horizon:Horizon|undefined; income:number; incomeType:'fixed'|'varies'; investAmount:number; saveGoal:(data:{goal:Goal;horizon:Horizon;income:number;incomeType:'fixed'|'varies';investAmount:number})=>void;
+ practiceBalance:number; practiceHoldings:PracticeHolding[]; selectedInstrument:PracticeInstrument|undefined; selectInstrument:(instrument:PracticeInstrument)=>void; placePracticeOrder:(amount:number)=>void; week:number; skipWeek:()=>void;
  completed:boolean[]; holdingsMode:'real'|'practice'; setHoldingsMode:(mode:'real'|'practice')=>void; resetDemo:()=>void;
 };
 const PracticeContext=createContext<State|null>(null);
