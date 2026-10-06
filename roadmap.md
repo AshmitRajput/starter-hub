@@ -8,4 +8,4 @@
 - [x] Add Holdings Real/Practice switch, Profile reset, and supplied Groww logo.
 - [x] Verify journey calculations, reset behavior and responsive interaction.
 - [x] Audit the guided journey against the full request and correct missing behavior.
-- [x] Verify the complete journey, cross-page practice actions, reset and calculations.
+- [x] Verify the complete journey, cross-page practice actions, reset and calculations.- [x] Add portfolio explainer, Invest for real demo flow, and Month 1 milestones.
