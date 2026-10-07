@@ -24,6 +24,6 @@ describe('automatic sample market and optional Starter',()=>{
  it('ticks every 3 seconds',()=>expect(PRICE_TICK_MS).toBe(3000));
  it('moves each price by 0.05 to 0.3 percent per tick with both directions',()=>{const before=initialMarket(),after=tickMarket(before,0);const moves=Object.keys(before).map(id=>{const a=after[id],b=before[id];if(!a||!b)throw new Error('Missing quote');return a.price/b.price-1;});for(const move of moves){expect(Math.abs(move)).toBeGreaterThanOrEqual(.0005-1e-12);expect(Math.abs(move)).toBeLessThanOrEqual(.003+1e-12);}expect(moves.some(m=>m>0)).toBe(true);expect(moves.some(m=>m<0)).toBe(true);});
  it('replays seeded ticks exactly',()=>expect(tickMarket(initialMarket(),7)).toEqual(tickMarket(initialMarket(),7)));
- it('retains the session baseline for 1D changes',()=>{const before=initialMarket();expect(tickMarket(before,2).motors?.previousPrice).toBe(before.motors?.previousPrice);});
+ it('retains the session baseline for 1D changes',()=>{const before=initialMarket();expect(tickMarket(before,2)['motors']?.previousPrice).toBe(before['motors']?.previousPrice);});
  it('only completes portfolio check after a purchase and visit',()=>{const instrument=practiceInstruments[0];if(!instrument)throw new Error('Missing instrument');expect(starterProgress(true,[],true,[])).toEqual([true,false,false,false]);const holdings=practiceOrder(10000,[],instrument,100).holdings;expect(starterProgress(true,holdings,false,[])).toEqual([true,true,false,false]);expect(starterProgress(true,holdings,true,[])).toEqual([true,true,true,false]);});
 });
