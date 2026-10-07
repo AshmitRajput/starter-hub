@@ -57,3 +57,29 @@
 .raise-card{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin:-6px 0 18px;font-size:12px}
 .raise-card button{min-height:44px}
 .raise-card>div{display:flex;gap:6px;flex-shrink:0}
+
+/* Fixed-height phone owns its scrolling and opaque Starter layer. */
+.device{height:100dvh;min-height:0;overflow-y:auto;scrollbar-width:none}
+.device::-webkit-scrollbar,.device *::-webkit-scrollbar{display:none}
+.device *{scrollbar-width:none}
+.device.journey-active{overflow:hidden}
+.journey-screen{position:fixed;z-index:100;background:var(--background);overflow-y:auto;scrollbar-width:none;isolation:isolate}
+.journey-screen .journey-content{min-height:calc(100% - 64px)}
+.journey-screen .journey-header{flex-shrink:0}
+.journey-header .journey-progress{min-width:10px}
+.journey-header button{padding-left:8px;padding-right:8px}
+.bottom-item,.avatar,.device button,.device select,.device input[type=range]{min-height:44px}
+.avatar{min-width:44px}
+.portfolio-notice{padding:18px 0;line-height:1.6;font-size:12px}
+.portfolio-notice small{display:block;color:var(--muted-foreground);font-size:10px;margin-top:8px}
+.portfolio-summary>div{grid-template-columns:1fr 1fr}
+.portfolio-summary p:last-child{grid-column:1/-1}
+.product-card{border:1px solid var(--border);border-radius:8px;padding:16px;margin:16px 0}
+.product-card h2{font-size:15px;font-weight:600}
+.order-preview{grid-template-columns:minmax(70px,1fr) minmax(0,1fr)}
+.order-preview strong{overflow-wrap:anywhere;text-align:right}
+.practice-mode .positive,.practice-holdings-view .positive{color:var(--foreground)}
+@media(min-width:600px){.device{height:calc(100dvh - 48px);min-height:0}}
+
+.positive{color:var(--foreground)}
+.real-mode .stock-logo{color:var(--real)}
