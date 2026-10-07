@@ -73,7 +73,7 @@ export function executeTrade(balance:number, holdings:Holding[], stock:Stock, qu
 export const money=(value:number)=>'₹'+value.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
 export const pageHead=(title:string,description:string)=>({meta:[{title:`${title} · Groww Starter`},{name:'description',content:description},{property:'og:title',content:`${title} · Groww Starter`},{property:'og:description',content:description},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]});
 export type RealFrequency='once'|'monthly';
-export type RealHolding={id:string;name:string;logo:string;price:number;units:number;invested:number;frequency:RealFrequency;day:number;monthlyAmount:number};
+export type RealHolding={id:string;name:string;logo:string;price:number;previousPrice?:number;units:number;invested:number;frequency:RealFrequency;day:number;monthlyAmount:number};
 export function clampRealAmount(amount:number){return Math.min(5000,Math.max(100,Math.round(Number.isFinite(amount)?amount:100)));}
 export function realOrder(holdings:RealHolding[],instrument:{id:string;name:string;logo:string;price:number},amount:number,frequency:RealFrequency,day:number):RealHolding[]{
  if(!Number.isFinite(amount)||amount<100||amount>5000)throw new Error('Enter an amount from ₹100 to ₹5,000');
