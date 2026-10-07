@@ -80,3 +80,6 @@
 .order-preview strong{overflow-wrap:anywhere;text-align:right}
 .practice-mode .positive,.practice-holdings-view .positive{color:var(--foreground)}
 @media(min-width:600px){.device{height:calc(100dvh - 48px);min-height:0}}
+
+.positive{color:var(--foreground)}
+.real-mode .stock-logo{color:var(--real)}
